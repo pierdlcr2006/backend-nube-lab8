@@ -1,0 +1,49 @@
+version: '3.8'
+
+# docker-compose.yml
+services:
+  api:
+    build:
+      context: .
+      target: development
+    container_name: techstore-api
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USERNAME=techstore_user
+      - DB_PASSWORD=techstore_pass
+      - DB_NAME=techstore_db
+      - JWT_SECRET=techstore_super_secret_jwt_key
+      - NODE_ENV=${NODE_ENV:-development}
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    command: yarn start
+    env_file:
+      - .env
+
+  db:
+    image: postgres:15-alpine
+    container_name: techstore-db
+    restart: always
+    environment:
+      POSTGRES_USER: techstore_user
+      POSTGRES_PASSWORD: techstore_pass
+      POSTGRES_DB: techstore_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U techstore_user -d techstore_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
