@@ -46,7 +46,3 @@ Este es el núcleo de la plataforma TechStore, un sistema de gestión empresaria
 - `src/stores`: Administración de sucursales.
 - `src/roles`: Gestión de roles y permisos.
 - `src/audit`: Servicio de logs de auditoría.
-
-## 📜 Licencia
-
-Este proyecto está bajo la licencia MIT.
